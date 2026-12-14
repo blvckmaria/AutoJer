@@ -1,47 +1,55 @@
 name: Build AutoJer IPA
 
-
-on: 
+on:
   push:
-    branches: [ main, master]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build-ipa:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ macos-15-intel, macos-26-intel, macos-latest ]
+    runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout kod sumber
         uses: actions/checkout@v4
 
-      - name: Cari projek & Compile AutoJer untuk IOS
+      - name: Papar versi Xcode
+        run: xcodebuild -version
+
+      - name: Compile AutoJer untuk iPhone (arm64)
         run: |
           PROJ=$(find . -maxdepth 3 -name "AutoJer.xcodeproj" -print -quit)
           echo "Dijumpai projek: $PROJ"
           if [ -z "$PROJ" ]; then
-            echo "Ralat: AutoJer.xcodeproj tidak dijumpai dalam repo!"
-            ls -la
+            echo "Ralat: AutoJer.xcodeproj tidak dijumpai!"
             exit 1
-          fi 
-          xcoderebuild clean build \
+          fi
+          xcodebuild clean build \
             -project "$PROJ" \
             -scheme AutoJer \
             -configuration Release \
             -sdk iphoneos \
+            -destination "generic/platform=iOS" \
             -derivedDataPath "$RUNNER_TEMP/build" \
-            CODE_SIGN_IDENTIFY="" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Bungkus menjadi AutoJer.ipa
         run: |
           mkdir -p "$RUNNER_TEMP/Payload"
-          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/AutoJer.app" "$RUNNER_TEMP/payload"
+          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/AutoJer.app" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
           zip -qry "$GITHUB_WORKSPACE/AutoJer.ipa" Payload
 
       - name: Muat naik AutoJer.ipa
         uses: actions/upload-artifact@v4
         with:
-          name: AutoJer-IPA
+          name: AutoJer-IPA-${{ matrix.runner }}
           path: AutoJer.ipa
           retention-days: 30
