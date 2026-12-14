@@ -7,11 +7,7 @@ on:
 
 jobs:
   build-ipa:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [ macos-15-intel, macos-26-intel, macos-latest ]
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-15-intel
     steps:
       - name: Checkout kod sumber
         uses: actions/checkout@v4
@@ -40,16 +36,22 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Bungkus menjadi AutoJer.ipa
+      - name: Pastikan UIFileSharingEnabled aktif & Bungkus AutoJer.ipa
         run: |
+          APP_PATH="$RUNNER_TEMP/build/Build/Products/Release-iphoneos/AutoJer.app"
+          APP_PLIST="$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Delete :UIFileSharingEnabled" "$APP_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$APP_PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :LSSupportsOpeningDocumentsInPlace" "$APP_PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$APP_PLIST"
           mkdir -p "$RUNNER_TEMP/Payload"
-          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/AutoJer.app" "$RUNNER_TEMP/Payload/"
+          cp -R "$APP_PATH" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
           zip -qry "$GITHUB_WORKSPACE/AutoJer.ipa" Payload
 
       - name: Muat naik AutoJer.ipa
         uses: actions/upload-artifact@v4
         with:
-          name: AutoJer-IPA-${{ matrix.runner }}
+          name: AutoJer-IPA
           path: AutoJer.ipa
           retention-days: 30
