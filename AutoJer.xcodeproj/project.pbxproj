@@ -1,0 +1,558 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* AutoJerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* AutoJerApp.swift */; };
+		A10000020000000000000001 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000001 /* RootView.swift */; };
+		A10000030000000000000001 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000001 /* AppModel.swift */; };
+		A10000040000000000000001 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* AppSettings.swift */; };
+		A10000050000000000000001 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000050000000000000001 /* Config.swift */; };
+		A10000060000000000000001 /* FileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000060000000000000001 /* FileStore.swift */; };
+		A10000070000000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000070000000000000001 /* Theme.swift */; };
+		A10000080000000000000001 /* DeviceLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000080000000000000001 /* DeviceLayout.swift */; };
+		A10000090000000000000001 /* LogoMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000090000000000000001 /* LogoMark.swift */; };
+		A10000100000000000000001 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000100000000000000001 /* Components.swift */; };
+		A10000110000000000000001 /* GlassTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000110000000000000001 /* GlassTabBar.swift */; };
+		A10000120000000000000001 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000120000000000000001 /* WelcomeView.swift */; };
+		A10000130000000000000001 /* ChooseCameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000130000000000000001 /* ChooseCameraView.swift */; };
+		A10000140000000000000001 /* SonyShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000140000000000000001 /* SonyShellView.swift */; };
+		A10000150000000000000001 /* SonyConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000150000000000000001 /* SonyConnectView.swift */; };
+		A10000160000000000000001 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000160000000000000001 /* SessionView.swift */; };
+		A10000170000000000000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000170000000000000001 /* SettingsView.swift */; };
+		A10000180000000000000001 /* PhoneCameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000180000000000000001 /* PhoneCameraController.swift */; };
+		A10000190000000000000001 /* PhoneCameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000190000000000000001 /* PhoneCameraView.swift */; };
+		A10000200000000000000001 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000200000000000000001 /* KeychainStore.swift */; };
+		A10000210000000000000001 /* GoogleAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000210000000000000001 /* GoogleAuth.swift */; };
+		A10000220000000000000001 /* DriveClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000220000000000000001 /* DriveClient.swift */; };
+		A10000230000000000000001 /* SonyPTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000230000000000000001 /* SonyPTP.swift */; };
+		A10000240000000000000001 /* SonyCameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000240000000000000001 /* SonyCameraManager.swift */; };
+		A10000250000000000000001 /* UploadItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000250000000000000001 /* UploadItem.swift */; };
+		A10000260000000000000001 /* ThumbnailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000260000000000000001 /* ThumbnailStore.swift */; };
+		A10000270000000000000001 /* UploadQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000270000000000000001 /* UploadQueue.swift */; };
+		A10000280000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000280000000000000001 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* AutoJer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AutoJer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000010000000000000001 /* AutoJerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoJerApp.swift; sourceTree = "<group>"; };
+		A20000020000000000000001 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A20000030000000000000001 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A20000040000000000000001 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		A20000050000000000000001 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		A20000060000000000000001 /* FileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileStore.swift; sourceTree = "<group>"; };
+		A20000070000000000000001 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A20000080000000000000001 /* DeviceLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceLayout.swift; sourceTree = "<group>"; };
+		A20000090000000000000001 /* LogoMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoMark.swift; sourceTree = "<group>"; };
+		A20000100000000000000001 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		A20000110000000000000001 /* GlassTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassTabBar.swift; sourceTree = "<group>"; };
+		A20000120000000000000001 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		A20000130000000000000001 /* ChooseCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseCameraView.swift; sourceTree = "<group>"; };
+		A20000140000000000000001 /* SonyShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyShellView.swift; sourceTree = "<group>"; };
+		A20000150000000000000001 /* SonyConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyConnectView.swift; sourceTree = "<group>"; };
+		A20000160000000000000001 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		A20000170000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A20000180000000000000001 /* PhoneCameraController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCameraController.swift; sourceTree = "<group>"; };
+		A20000190000000000000001 /* PhoneCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCameraView.swift; sourceTree = "<group>"; };
+		A20000200000000000000001 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		A20000210000000000000001 /* GoogleAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuth.swift; sourceTree = "<group>"; };
+		A20000220000000000000001 /* DriveClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveClient.swift; sourceTree = "<group>"; };
+		A20000230000000000000001 /* SonyPTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyPTP.swift; sourceTree = "<group>"; };
+		A20000240000000000000001 /* SonyCameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyCameraManager.swift; sourceTree = "<group>"; };
+		A20000250000000000000001 /* UploadItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadItem.swift; sourceTree = "<group>"; };
+		A20000260000000000000001 /* ThumbnailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailStore.swift; sourceTree = "<group>"; };
+		A20000270000000000000001 /* UploadQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadQueue.swift; sourceTree = "<group>"; };
+		A20000280000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000010000000000000001 /* AutoJer */,
+				A40000990000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000990000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* AutoJer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000010000000000000001 /* AutoJer */ = {
+			isa = PBXGroup;
+			children = (
+				A40000100000000000000001 /* App */,
+				A40000200000000000000001 /* Design */,
+				A40000300000000000000001 /* Features */,
+				A40000400000000000000001 /* Services */,
+				A20000280000000000000001 /* Assets.xcassets */,
+			);
+			path = AutoJer;
+			sourceTree = "<group>";
+		};
+		A40000100000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000001 /* AutoJerApp.swift */,
+				A20000020000000000000001 /* RootView.swift */,
+				A20000030000000000000001 /* AppModel.swift */,
+				A20000040000000000000001 /* AppSettings.swift */,
+				A20000050000000000000001 /* Config.swift */,
+				A20000060000000000000001 /* FileStore.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A40000200000000000000001 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				A20000070000000000000001 /* Theme.swift */,
+				A20000080000000000000001 /* DeviceLayout.swift */,
+				A20000090000000000000001 /* LogoMark.swift */,
+				A20000100000000000000001 /* Components.swift */,
+				A20000110000000000000001 /* GlassTabBar.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		A40000300000000000000001 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A40000310000000000000001 /* Welcome */,
+				A40000320000000000000001 /* Choose */,
+				A40000330000000000000001 /* Sony */,
+				A40000340000000000000001 /* Session */,
+				A40000350000000000000001 /* Settings */,
+				A40000360000000000000001 /* PhoneCamera */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A40000310000000000000001 /* Welcome */ = {
+			isa = PBXGroup;
+			children = (
+				A20000120000000000000001 /* WelcomeView.swift */,
+			);
+			path = Welcome;
+			sourceTree = "<group>";
+		};
+		A40000320000000000000001 /* Choose */ = {
+			isa = PBXGroup;
+			children = (
+				A20000130000000000000001 /* ChooseCameraView.swift */,
+			);
+			path = Choose;
+			sourceTree = "<group>";
+		};
+		A40000330000000000000001 /* Sony */ = {
+			isa = PBXGroup;
+			children = (
+				A20000140000000000000001 /* SonyShellView.swift */,
+				A20000150000000000000001 /* SonyConnectView.swift */,
+			);
+			path = Sony;
+			sourceTree = "<group>";
+		};
+		A40000340000000000000001 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				A20000160000000000000001 /* SessionView.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		A40000350000000000000001 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A20000170000000000000001 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		A40000360000000000000001 /* PhoneCamera */ = {
+			isa = PBXGroup;
+			children = (
+				A20000180000000000000001 /* PhoneCameraController.swift */,
+				A20000190000000000000001 /* PhoneCameraView.swift */,
+			);
+			path = PhoneCamera;
+			sourceTree = "<group>";
+		};
+		A40000400000000000000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A40000410000000000000001 /* Drive */,
+				A40000420000000000000001 /* Sony */,
+				A40000430000000000000001 /* Upload */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A40000410000000000000001 /* Drive */ = {
+			isa = PBXGroup;
+			children = (
+				A20000200000000000000001 /* KeychainStore.swift */,
+				A20000210000000000000001 /* GoogleAuth.swift */,
+				A20000220000000000000001 /* DriveClient.swift */,
+			);
+			path = Drive;
+			sourceTree = "<group>";
+		};
+		A40000420000000000000001 /* Sony */ = {
+			isa = PBXGroup;
+			children = (
+				A20000230000000000000001 /* SonyPTP.swift */,
+				A20000240000000000000001 /* SonyCameraManager.swift */,
+			);
+			path = Sony;
+			sourceTree = "<group>";
+		};
+		A40000430000000000000001 /* Upload */ = {
+			isa = PBXGroup;
+			children = (
+				A20000250000000000000001 /* UploadItem.swift */,
+				A20000260000000000000001 /* ThumbnailStore.swift */,
+				A20000270000000000000001 /* UploadQueue.swift */,
+			);
+			path = Upload;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* AutoJer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000020000000000000001 /* Build configuration list for PBXNativeTarget "AutoJer" */;
+			buildPhases = (
+				A60000010000000000000001 /* Sources */,
+				A30000010000000000000001 /* Frameworks */,
+				A60000020000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AutoJer;
+			productName = AutoJer;
+			productReference = A20000000000000000000001 /* AutoJer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A70000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A50000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A80000010000000000000001 /* Build configuration list for PBXProject "AutoJer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ms;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ms,
+				en,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			productRefGroup = A40000990000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000010000000000000001 /* AutoJer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000280000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* AutoJerApp.swift in Sources */,
+				A10000020000000000000001 /* RootView.swift in Sources */,
+				A10000030000000000000001 /* AppModel.swift in Sources */,
+				A10000040000000000000001 /* AppSettings.swift in Sources */,
+				A10000050000000000000001 /* Config.swift in Sources */,
+				A10000060000000000000001 /* FileStore.swift in Sources */,
+				A10000070000000000000001 /* Theme.swift in Sources */,
+				A10000080000000000000001 /* DeviceLayout.swift in Sources */,
+				A10000090000000000000001 /* LogoMark.swift in Sources */,
+				A10000100000000000000001 /* Components.swift in Sources */,
+				A10000110000000000000001 /* GlassTabBar.swift in Sources */,
+				A10000120000000000000001 /* WelcomeView.swift in Sources */,
+				A10000130000000000000001 /* ChooseCameraView.swift in Sources */,
+				A10000140000000000000001 /* SonyShellView.swift in Sources */,
+				A10000150000000000000001 /* SonyConnectView.swift in Sources */,
+				A10000160000000000000001 /* SessionView.swift in Sources */,
+				A10000170000000000000001 /* SettingsView.swift in Sources */,
+				A10000180000000000000001 /* PhoneCameraController.swift in Sources */,
+				A10000190000000000000001 /* PhoneCameraView.swift in Sources */,
+				A10000200000000000000001 /* KeychainStore.swift in Sources */,
+				A10000210000000000000001 /* GoogleAuth.swift in Sources */,
+				A10000220000000000000001 /* DriveClient.swift in Sources */,
+				A10000230000000000000001 /* SonyPTP.swift in Sources */,
+				A10000240000000000000001 /* SonyCameraManager.swift in Sources */,
+				A10000250000000000000001 /* UploadItem.swift in Sources */,
+				A10000260000000000000001 /* ThumbnailStore.swift in Sources */,
+				A10000270000000000000001 /* UploadQueue.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A90000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A90000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A90000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AutoJer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AutoJer memerlukan akses kamera untuk menangkap gambar dan video serta memuat naiknya terus ke Google Drive.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AutoJer memerlukan akses mikrofon untuk merakam audio semasa merakam video.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.autojer.asri;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A90000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AutoJer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AutoJer memerlukan akses kamera untuk menangkap gambar dan video serta memuat naiknya terus ke Google Drive.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AutoJer memerlukan akses mikrofon untuk merakam audio semasa merakam video.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.autojer.asri;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000010000000000000001 /* Build configuration list for PBXProject "AutoJer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000010000000000000001 /* Debug */,
+				A90000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000020000000000000001 /* Build configuration list for PBXNativeTarget "AutoJer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90000030000000000000001 /* Debug */,
+				A90000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A70000010000000000000001 /* Project object */;
+}
