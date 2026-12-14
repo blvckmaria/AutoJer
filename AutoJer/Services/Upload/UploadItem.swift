@@ -32,6 +32,7 @@ enum UploadStatus: String, Codable, Sendable {
     case completed
     case failed
 
+    @MainActor
     func label(in settings: AppSettings) -> String {
         switch self {
         case .waiting:
@@ -54,6 +55,7 @@ enum SessionMediaFilter: String, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
+    @MainActor
     func label(in settings: AppSettings) -> String {
         switch self {
         case .all:

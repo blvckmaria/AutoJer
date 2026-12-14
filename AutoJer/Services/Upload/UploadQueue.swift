@@ -15,6 +15,7 @@ final class UploadQueue: ObservableObject {
         }
     }
     @Published private(set) var currentSpeedMBps: Double = 0.0
+    @Published private(set) var isSyncingWithDrive: Bool = false
 
     private let fileStore: FileStore
     private let settings: AppSettings
@@ -28,7 +29,7 @@ final class UploadQueue: ObservableObject {
     private var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
     private var sessionFolderStamp: String
     private var manualOverrideActive: Bool = false
-    private var foregroundObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var foregroundObserver: NSObjectProtocol?
 
     init(
         fileStore: FileStore = .shared,
@@ -52,7 +53,9 @@ final class UploadQueue: ObservableObject {
             queue: .main
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
-                self?.scheduleIfNeeded()
+                guard let self else { return }
+                self.scheduleIfNeeded()
+                _ = await self.syncDeletedFilesWithDrive()
             }
         }
     }
@@ -182,6 +185,91 @@ final class UploadQueue: ObservableObject {
             persistQueue()
         }
         scheduleIfNeeded(allowWhenAutoUploadOff: true)
+    }
+
+    /// Buang satu item daripada senarai AutoJer (dan padam fail setempat jika diminta).
+    func removeItem(_ id: UUID, deleteLocalFile: Bool = false) {
+        activeTasks[id]?.cancel()
+        activeTasks[id] = nil
+        retryTimers[id]?.cancel()
+        retryTimers[id] = nil
+
+        guard let idx = items.firstIndex(where: { $0.id == id }) else { return }
+        let removed = items.remove(at: idx)
+        if deleteLocalFile && !removed.localCopyDeleted {
+            fileStore.deleteLocalFileIfPresent(relativePath: removed.relativePath)
+        }
+        persistQueue()
+        scheduleIfNeeded()
+        checkQueueIdleState()
+    }
+
+    /// Buang semua item yang sudah selesai dimuat naik daripada senarai sesi.
+    func clearCompletedItems(deleteLocalFiles: Bool = false) {
+        if deleteLocalFiles {
+            for item in items where item.status == .completed && !item.localCopyDeleted {
+                fileStore.deleteLocalFileIfPresent(relativePath: item.relativePath)
+            }
+        }
+        items.removeAll { $0.status == .completed }
+        persistQueue()
+    }
+
+    /// Kosongkan keseluruhan senarai sesi dalam AutoJer.
+    func clearAllItems(deleteLocalFiles: Bool = false) {
+        for task in activeTasks.values {
+            task.cancel()
+        }
+        activeTasks.removeAll()
+        for timer in retryTimers.values {
+            timer.cancel()
+        }
+        retryTimers.removeAll()
+
+        if deleteLocalFiles {
+            for item in items where !item.localCopyDeleted {
+                fileStore.deleteLocalFileIfPresent(relativePath: item.relativePath)
+            }
+        }
+        items.removeAll()
+        currentSpeedMBps = 0
+        bytesAccumulatedThisSecond = 0
+        persistQueue()
+        endBackgroundTaskIfNeeded()
+    }
+
+    /// Semak semua item berstatus 'completed' di Google Drive; buang daripada senarai jika telah dipadam di Drive.
+    @discardableResult
+    func syncDeletedFilesWithDrive() async -> Int {
+        guard auth.isSignedIn, !isSyncingWithDrive else { return 0 }
+        let candidates = items.compactMap { item -> (UUID, String)? in
+            guard item.status == .completed, let driveID = item.driveFileID, !driveID.isEmpty else {
+                return nil
+            }
+            return (item.id, driveID)
+        }
+        guard !candidates.isEmpty else { return 0 }
+
+        isSyncingWithDrive = true
+        defer { isSyncingWithDrive = false }
+
+        let allowCellular = settings.useCellularData
+        var removedIDs = Set<UUID>()
+
+        for (itemID, driveID) in candidates {
+            let isGone = await driveClient.isDriveFileMissingOrTrashed(
+                fileID: driveID,
+                allowCellular: allowCellular
+            )
+            if isGone {
+                removedIDs.insert(itemID)
+            }
+        }
+
+        guard !removedIDs.isEmpty else { return 0 }
+        items.removeAll { removedIDs.contains($0.id) }
+        persistQueue()
+        return removedIDs.count
     }
 
     func handleNetworkOrSettingsChanged() {

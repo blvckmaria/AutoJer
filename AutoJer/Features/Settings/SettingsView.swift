@@ -486,7 +486,8 @@ struct SettingsView: View {
                 Haptics.impact(.medium)
                 if isPresentedInSheet {
                     dismiss()
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                    Task { @MainActor in
+                        try? await Task.sleep(nanoseconds: 150_000_000)
                         appModel.switchCamera()
                     }
                 } else {

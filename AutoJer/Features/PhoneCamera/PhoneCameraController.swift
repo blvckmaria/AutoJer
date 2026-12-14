@@ -8,6 +8,7 @@ enum DeviceCaptureMode: String, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
+    @MainActor
     func label(in settings: AppSettings) -> String {
         switch self {
         case .photo: return settings.tr("FOTO", "PHOTO")
@@ -30,15 +31,16 @@ final class CameraPreviewUIView: UIView {
 
 struct CameraPreviewRepresentable: UIViewRepresentable {
     let session: AVCaptureSession
-    let onPreviewLayerReady: (AVCaptureVideoPreviewLayer) -> Void
+    let onPreviewLayerReady: @MainActor (AVCaptureVideoPreviewLayer) -> Void
 
     func makeUIView(context: Context) -> CameraPreviewUIView {
         let view = CameraPreviewUIView()
         view.backgroundColor = .black
         view.videoPreviewLayer.session = session
         view.videoPreviewLayer.videoGravity = .resizeAspectFill
-        DispatchQueue.main.async {
-            onPreviewLayerReady(view.videoPreviewLayer)
+        let layer = view.videoPreviewLayer
+        Task { @MainActor in
+            onPreviewLayerReady(layer)
         }
         return view
     }
@@ -126,8 +128,8 @@ final class PhoneCameraController: ObservableObject {
     private var activeMovieDelegate: MovieRecordingDelegateBox?
     private var recordingTimerTask: Task<Void, Never>?
 
-    var onFileCaptured: ((URL) -> Void)?
-    var onRecordingStateChanged: ((Bool) -> Void)?
+    var onFileCaptured: (@MainActor (URL) -> Void)?
+    var onRecordingStateChanged: (@MainActor (Bool) -> Void)?
 
     // MARK: - Setup & Permissions
     func start() async {

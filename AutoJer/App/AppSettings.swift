@@ -271,20 +271,5 @@ struct UploadSettingsSnapshot: Sendable, Equatable {
     let subfolderMode: DriveSubfolderMode
     let autoUpload: Bool
     let useCellularData: Bool
-    let useCellularDataPlaceholder: Bool = false
     let keepLocalCopy: Bool
-
-    init(
-        driveRootFolder: String,
-        subfolderMode: DriveSubfolderMode,
-        autoUpload: Bool,
-        useCellularData: Bool,
-        keepLocalCopy: Bool
-    ) {
-        self.driveRootFolder = driveRootFolder
-        self.subfolderMode = subfolderMode
-        self.autoUpload = autoUpload
-        self.useCellularData = useCellularData
-        self.keepLocalCopy = keepLocalCopy
-    }
 }

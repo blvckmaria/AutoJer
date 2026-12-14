@@ -81,12 +81,23 @@ struct SessionView: View {
             }
             .background(AutoJerTheme.ground.ignoresSafeArea())
         }
+        .task {
+            _ = await appModel.uploadQueue.syncDeletedFilesWithDrive()
+        }
         .sheet(item: $inspectedItem) { item in
             UploadItemDetailSheet(
                 item: liveItem(matching: item.id) ?? item,
                 settings: settings,
                 onRetry: {
                     appModel.uploadQueue.retryItem(item.id)
+                    inspectedItem = nil
+                },
+                onRemoveFromListOnly: {
+                    appModel.uploadQueue.removeItem(item.id, deleteLocalFile: false)
+                    inspectedItem = nil
+                },
+                onDeleteWithLocalFile: {
+                    appModel.uploadQueue.removeItem(item.id, deleteLocalFile: true)
                     inspectedItem = nil
                 }
             )
@@ -100,7 +111,7 @@ struct SessionView: View {
 
     // MARK: - Header
     private func headerSection(settings: AppSettings, queue: UploadQueue) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(settings.formattedDate().uppercased())
                     .font(.system(size: 12, weight: .bold))
@@ -128,7 +139,7 @@ struct SessionView: View {
                          : settings.tr("Jeda", "Pause"))
                         .font(.system(size: 14, weight: .semibold))
                 }
-                .foregroundStyle(queue.isPaused ? AutoJerTheme.ink : AutoJerTheme.ink)
+                .foregroundStyle(AutoJerTheme.ink)
                 .padding(.horizontal, 14)
                 .frame(minHeight: 44)
                 .background(
@@ -141,6 +152,65 @@ struct SessionView: View {
                 )
             }
             .buttonStyle(ScalePressButtonStyle())
+
+            // Menu urus senarai & selaras dengan Google Drive
+            Menu {
+                Button {
+                    Haptics.selection()
+                    Task {
+                        let removed = await queue.syncDeletedFilesWithDrive()
+                        if removed > 0 {
+                            Haptics.notification(.success)
+                        }
+                    }
+                } label: {
+                    Label(
+                        settings.tr("Selaras fail dipadam di Drive", "Sync files deleted on Drive"),
+                        systemImage: "arrow.triangle.2.circlepath.icloud"
+                    )
+                }
+                .disabled(!appModel.auth.isSignedIn || queue.isSyncingWithDrive)
+
+                if queue.completedCount > 0 {
+                    Button {
+                        Haptics.impact(.light)
+                        queue.clearCompletedItems(deleteLocalFiles: false)
+                    } label: {
+                        Label(
+                            settings.tr("Buang yang dah siap dari senarai", "Clear uploaded from list"),
+                            systemImage: "checkmark.circle.badge.xmark"
+                        )
+                    }
+                }
+
+                if !queue.items.isEmpty {
+                    Divider()
+                    Button(role: .destructive) {
+                        Haptics.impact(.medium)
+                        queue.clearAllItems(deleteLocalFiles: false)
+                    } label: {
+                        Label(
+                            settings.tr("Kosongkan semua senarai", "Clear entire list"),
+                            systemImage: "trash"
+                        )
+                    }
+                }
+            } label: {
+                ZStack {
+                    if queue.isSyncingWithDrive {
+                        ProgressView()
+                            .tint(AutoJerTheme.ink)
+                    } else {
+                        Image(systemName: "ellipsis")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(AutoJerTheme.ink)
+                    }
+                }
+                .frame(width: 44, height: 44)
+                .background(Circle().fill(AutoJerTheme.surface))
+                .overlay(Circle().stroke(AutoJerTheme.line, lineWidth: 1))
+            }
+            .accessibilityLabel(settings.tr("Pilihan senarai sesi", "Session list options"))
 
             if isPresentedInSheet {
                 Button {
@@ -606,9 +676,55 @@ struct SessionView: View {
             } else {
                 LazyVGrid(columns: columns, spacing: isRegularGrid ? 12 : 10) {
                     ForEach(filtered) { item in
+                        let localURL = FileStore.shared.resolveFileURL(relativePath: item.relativePath)
+                        let hasLocalFile = !item.localCopyDeleted && FileManager.default.fileExists(atPath: localURL.path)
+
                         PhotoGridCell(item: item, isRegularCard: isRegularGrid) {
                             Haptics.selection()
                             inspectedItem = item
+                        }
+                        .contextMenu {
+                            if item.status == .failed {
+                                Button {
+                                    queue.retryItem(item.id)
+                                } label: {
+                                    Label(
+                                        settings.tr("Cuba semula muat naik", "Retry upload"),
+                                        systemImage: "arrow.clockwise"
+                                    )
+                                }
+                            }
+
+                            if hasLocalFile {
+                                ShareLink(item: localURL) {
+                                    Label(
+                                        settings.tr("Simpan / Kongsi Fail", "Save / Share File"),
+                                        systemImage: "square.and.arrow.up"
+                                    )
+                                }
+                            }
+
+                            Divider()
+
+                            Button {
+                                queue.removeItem(item.id, deleteLocalFile: false)
+                            } label: {
+                                Label(
+                                    settings.tr("Buang dari senarai AutoJer", "Remove from AutoJer list"),
+                                    systemImage: "minus.circle"
+                                )
+                            }
+
+                            if hasLocalFile {
+                                Button(role: .destructive) {
+                                    queue.removeItem(item.id, deleteLocalFile: true)
+                                } label: {
+                                    Label(
+                                        settings.tr("Padam dari senarai & peranti", "Delete from list & device"),
+                                        systemImage: "trash"
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -806,9 +922,14 @@ private struct UploadItemDetailSheet: View {
     let item: UploadItem
     @ObservedObject var settings: AppSettings
     let onRetry: () -> Void
+    let onRemoveFromListOnly: () -> Void
+    let onDeleteWithLocalFile: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        let localURL = FileStore.shared.resolveFileURL(relativePath: item.relativePath)
+        let hasLocalFile = !item.localCopyDeleted && FileManager.default.fileExists(atPath: localURL.path)
+
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -862,15 +983,88 @@ private struct UploadItemDetailSheet: View {
                         VStack(alignment: .leading, spacing: 10) {
                             detailRow(
                                 label: settings.tr("Salinan setempat", "Local copy"),
-                                value: item.localCopyDeleted
-                                    ? settings.tr("Dipadam selepas muat naik", "Removed after upload")
-                                    : item.relativePath
+                                value: hasLocalFile
+                                    ? "Files → Di iPhone Saya → AutoJer"
+                                    : settings.tr("Tiada pada peranti", "Not on device")
+                            )
+                            Divider().overlay(AutoJerTheme.line)
+                            detailRow(
+                                label: settings.tr("Laluan fail", "File path"),
+                                value: item.relativePath
                             )
                             Divider().overlay(AutoJerTheme.line)
                             detailRow(
                                 label: settings.tr("Kemajuan", "Progress"),
                                 value: "\(Int((item.progress * 100).rounded()))%"
                             )
+                        }
+                    }
+
+                    // Tindakan Simpan/Kongsi & Buang Item
+                    VStack(spacing: 10) {
+                        if hasLocalFile {
+                            ShareLink(item: localURL) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "square.and.arrow.up")
+                                        .font(.system(size: 15, weight: .semibold))
+                                    Text(settings.tr("Simpan ke Photos / Files atau Kongsi", "Save to Photos / Files or Share"))
+                                        .font(.system(size: 15, weight: .semibold))
+                                }
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(
+                                    Capsule(style: .continuous)
+                                        .fill(AutoJerTheme.ink)
+                                )
+                            }
+                            .buttonStyle(ScalePressButtonStyle())
+                        }
+
+                        Button {
+                            Haptics.impact(.light)
+                            onRemoveFromListOnly()
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "minus.circle")
+                                    .font(.system(size: 15, weight: .semibold))
+                                Text(settings.tr("Buang dari senarai AutoJer sahaja", "Remove from AutoJer list only"))
+                                    .font(.system(size: 15, weight: .semibold))
+                            }
+                            .foregroundStyle(AutoJerTheme.ink)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 50)
+                            .background(
+                                Capsule(style: .continuous)
+                                    .fill(AutoJerTheme.surface)
+                            )
+                            .overlay(
+                                Capsule(style: .continuous)
+                                    .stroke(AutoJerTheme.line, lineWidth: 1)
+                            )
+                        }
+                        .buttonStyle(ScalePressButtonStyle())
+
+                        if hasLocalFile {
+                            Button {
+                                Haptics.impact(.medium)
+                                onDeleteWithLocalFile()
+                            } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "trash")
+                                        .font(.system(size: 15, weight: .semibold))
+                                    Text(settings.tr("Padam dari senarai & peranti", "Delete from list & device"))
+                                        .font(.system(size: 15, weight: .semibold))
+                                }
+                                .foregroundStyle(AutoJerTheme.red)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(
+                                    Capsule(style: .continuous)
+                                        .fill(AutoJerTheme.redSoftBg)
+                                )
+                            }
+                            .buttonStyle(ScalePressButtonStyle())
                         }
                     }
                 }

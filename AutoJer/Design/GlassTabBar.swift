@@ -15,6 +15,7 @@ enum SonyNavigationTab: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    @MainActor
     func title(in settings: AppSettings) -> String {
         switch self {
         case .session: return settings.tr("Sesi", "Session")

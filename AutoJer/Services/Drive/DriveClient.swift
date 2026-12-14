@@ -681,6 +681,35 @@ actor DriveClient {
         }
     }
 
+    /// Semak sama ada fail di Google Drive telah dipadam (404) atau dibuang ke Tong Sampah (trashed == true).
+    func isDriveFileMissingOrTrashed(fileID: String, allowCellular: Bool) async -> Bool {
+        guard !fileID.isEmpty else { return false }
+        let fileURL = Config.driveFilesEndpoint.appendingPathComponent(fileID)
+        var comps = URLComponents(url: fileURL, resolvingAgainstBaseURL: false)
+        comps?.queryItems = [URLQueryItem(name: "fields", value: "id,trashed")]
+        guard let targetURL = comps?.url else { return false }
+
+        do {
+            let (data, http) = try await authorizedRequest(allowCellular: allowCellular) { token in
+                var req = URLRequest(url: targetURL)
+                req.httpMethod = "GET"
+                req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+                return req
+            }
+            if http.statusCode == 404 {
+                return true
+            }
+            if (200..<300).contains(http.statusCode),
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let trashed = json["trashed"] as? Bool {
+                return trashed
+            }
+            return false
+        } catch {
+            return false
+        }
+    }
+
     // MARK: - Parsing & Error Translation
     private static func parseLastReceivedByte(from rangeHeader: String?) -> Int64? {
         // Contoh: "bytes=0-8388607"

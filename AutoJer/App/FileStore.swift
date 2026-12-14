@@ -1,6 +1,6 @@
 import Foundation
 
-final class FileStore: Sendable {
+final class FileStore: @unchecked Sendable {
     static let shared = FileStore()
 
     private static let photoCounterKey = "autojer.filestore.photoSequence"
@@ -40,6 +40,11 @@ final class FileStore: Sendable {
             if !fm.fileExists(atPath: dir.path) {
                 try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
             }
+        }
+        let infoFile = autoJerRootDirectory.appendingPathComponent("BACA_SAYA.txt", isDirectory: false)
+        if !fm.fileExists(atPath: infoFile.path) {
+            let note = "Folder ini menyimpan salinan setempat gambar dan video AutoJer mengikut tarikh (yyyy-MM-dd).\n"
+            try? note.data(using: .utf8)?.write(to: infoFile, options: [.atomic])
         }
     }
 

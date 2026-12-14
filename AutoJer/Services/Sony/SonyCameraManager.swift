@@ -20,6 +20,7 @@ enum SonyUSBMode: String, Sendable, Equatable {
     case pcRemote
     case storage
 
+    @MainActor
     func label(in settings: AppSettings) -> String {
         switch self {
         case .pcRemote:
@@ -37,6 +38,7 @@ enum SonyConnectionState: Equatable, Sendable {
     case permissionRequired
     case failed(reason: String)
 
+    @MainActor
     func chipText(in settings: AppSettings) -> String {
         switch self {
         case .searching:

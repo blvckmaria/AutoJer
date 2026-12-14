@@ -53,15 +53,20 @@ enum GoogleAuthError: LocalizedError, Sendable {
 
 private final class WebAuthPresentationProvider: NSObject, ASWebAuthenticationPresentationContextProviding {
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-        if let activeScene = scenes.first(where: { $0.activationState == .foregroundActive }),
-           let keyWindow = activeScene.windows.first(where: { $0.isKeyWindow }) ?? activeScene.windows.first {
-            return keyWindow
+        MainActor.assumeIsolated {
+            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            if let activeScene = scenes.first(where: { $0.activationState == .foregroundActive }),
+               let keyWindow = activeScene.windows.first(where: { $0.isKeyWindow }) ?? activeScene.windows.first {
+                return keyWindow
+            }
+            if let anyWindow = scenes.flatMap({ $0.windows }).first {
+                return anyWindow
+            }
+            if let anyScene = scenes.first {
+                return UIWindow(windowScene: anyScene)
+            }
+            return ASPresentationAnchor()
         }
-        if let anyWindow = scenes.flatMap({ $0.windows }).first {
-            return anyWindow
-        }
-        return ASPresentationAnchor()
     }
 }
 
@@ -84,8 +89,8 @@ final class GoogleAuth: ObservableObject {
         session?.email
     }
 
-    var onSignedIn: (() -> Void)?
-    var onSignedOut: (() -> Void)?
+    var onSignedIn: (@MainActor () -> Void)?
+    var onSignedOut: (@MainActor () -> Void)?
 
     init() {
         self.session = KeychainStore.loadSession()
