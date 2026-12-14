@@ -136,8 +136,8 @@ struct PhoneCameraView: View {
             // Lapisan UI atas dan bawah dalam jidar pratonton
             VStack {
                 topOverlayBar(settings: settings, queue: queue)
-                    .padding(.horizontal, 16)
-                    .padding(.top, roundAllCorners ? 14 : 10)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 14)
 
                 Spacer()
 
@@ -162,15 +162,15 @@ struct PhoneCameraView: View {
         .clipShape(
             BottomRoundedCornersShape(
                 bottomRadius: 28,
-                topRadius: roundAllCorners ? 28 : 0
+                topRadius: roundAllCorners ? 28 : 24
             )
         )
-        .ignoresSafeArea(edges: roundAllCorners ? [] : .top)
+        .padding(.top, roundAllCorners ? 0 : 6)
     }
 
     // MARK: - Top Overlay Bar ("Tukar kamera", Red Timer, Drive Chip -> Settings Sheet)
     private func topOverlayBar(settings: AppSettings, queue: UploadQueue) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             // Butang "Tukar kamera" (dinyahaktifkan semasa merakam)
             Button {
                 Haptics.impact(.light)
@@ -178,26 +178,31 @@ struct PhoneCameraView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "chevron.left")
-                        .font(.system(size: 12.5, weight: .bold))
+                        .font(.system(size: 13, weight: .bold))
                     Text(settings.tr("Tukar kamera", "Switch camera"))
-                        .font(.system(size: 13.5, weight: .semibold))
+                        .font(.system(size: 14, weight: .semibold))
+                        .lineLimit(1)
                 }
                 .foregroundStyle(.white)
-                .padding(.horizontal, 13)
-                .frame(minHeight: 44)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 46)
                 .background(
                     Capsule(style: .continuous)
-                        .fill(Color.black.opacity(0.48))
+                        .fill(Color.black.opacity(0.66))
+                )
+                .overlay(
+                    Capsule(style: .continuous)
+                        .stroke(Color.white.opacity(0.20), lineWidth: 1)
                 )
             }
             .buttonStyle(ScalePressButtonStyle())
             .disabled(camera.isRecordingVideo)
             .opacity(camera.isRecordingVideo ? 0.35 : 1.0)
 
-            Spacer()
-
             // Pemasa merah "● 00:12" semasa merakam video
             if camera.isRecordingVideo {
+                Spacer(minLength: 4)
+
                 Text(camera.formattedRecordingTime)
                     .font(.system(size: 14.5, weight: .bold, design: .monospaced))
                     .foregroundStyle(.white)
@@ -208,9 +213,11 @@ struct PhoneCameraView: View {
                             .fill(AutoJerTheme.red)
                     )
                     .transition(.scale.combined(with: .opacity))
-            }
 
-            Spacer()
+                Spacer(minLength: 4)
+            } else {
+                Spacer(minLength: 8)
+            }
 
             // Cip Drive yang membuka Tetapan dalam lembaran (dinyahaktifkan semasa merakam)
             Button {
@@ -223,23 +230,24 @@ struct PhoneCameraView: View {
                         .frame(width: 8, height: 8)
 
                     Text(driveChipTitle(settings: settings, queue: queue))
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.system(size: 13.5, weight: .semibold))
                         .monospacedDigit()
+                        .lineLimit(1)
                         .foregroundStyle(.white)
 
                     Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: 12.5, weight: .bold))
                         .foregroundStyle(AutoJerTheme.accent)
                 }
-                .padding(.horizontal, 13)
-                .frame(minHeight: 44)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 46)
                 .background(
                     Capsule(style: .continuous)
-                        .fill(Color.black.opacity(0.52))
+                        .fill(Color.black.opacity(0.66))
                 )
                 .overlay(
                     Capsule(style: .continuous)
-                        .stroke(Color.white.opacity(0.16), lineWidth: 1)
+                        .stroke(Color.white.opacity(0.20), lineWidth: 1)
                 )
             }
             .buttonStyle(ScalePressButtonStyle())
