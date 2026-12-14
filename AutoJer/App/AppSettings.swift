@@ -155,9 +155,13 @@ final class AppSettings: ObservableObject {
     }
 
     private let defaults: UserDefaults
+    nonisolated(unsafe) private var cachedLanguage: AppLanguage
 
     @Published var language: AppLanguage {
-        didSet { defaults.set(language.rawValue, forKey: Keys.language) }
+        didSet {
+            cachedLanguage = language
+            defaults.set(language.rawValue, forKey: Keys.language)
+        }
     }
 
     @Published var driveRootFolder: String {
@@ -208,7 +212,9 @@ final class AppSettings: ObservableObject {
         self.defaults = defaults
 
         let langRaw = defaults.string(forKey: Keys.language) ?? AppLanguage.bm.rawValue
-        self.language = AppLanguage(rawValue: langRaw) ?? .bm
+        let initialLanguage = AppLanguage(rawValue: langRaw) ?? .bm
+        self.cachedLanguage = initialLanguage
+        self.language = initialLanguage
 
         let folder = defaults.string(forKey: Keys.driveRootFolder)?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.driveRootFolder = (folder?.isEmpty == false) ? folder! : "AutoJer"
@@ -232,8 +238,8 @@ final class AppSettings: ObservableObject {
     }
 
     /// Terjemahan segera untuk teks UI mengikut pilihan bahasa semasa.
-    func tr(_ bm: String, _ en: String) -> String {
-        language == .bm ? bm : en
+    nonisolated func tr(_ bm: String, _ en: String) -> String {
+        cachedLanguage == .bm ? bm : en
     }
 
     var locale: Locale {
@@ -265,5 +271,20 @@ struct UploadSettingsSnapshot: Sendable, Equatable {
     let subfolderMode: DriveSubfolderMode
     let autoUpload: Bool
     let useCellularData: Bool
+    let useCellularDataPlaceholder: Bool = false
     let keepLocalCopy: Bool
+
+    init(
+        driveRootFolder: String,
+        subfolderMode: DriveSubfolderMode,
+        autoUpload: Bool,
+        useCellularData: Bool,
+        keepLocalCopy: Bool
+    ) {
+        self.driveRootFolder = driveRootFolder
+        self.subfolderMode = subfolderMode
+        self.autoUpload = autoUpload
+        self.useCellularData = useCellularData
+        self.keepLocalCopy = keepLocalCopy
+    }
 }
